@@ -1,0 +1,914 @@
+/* CDI Designer Application — Frontend Styles */
+/* Brand: #4b5b71 (steel blue), #d4af37 (gold), white */
+
+/* ============================================
+   CSS CUSTOM PROPERTIES
+   ============================================ */
+:root {
+    --cdi-primary: #4b5b71;
+    --cdi-primary-dark: #364454;
+    --cdi-primary-light: #6a7d96;
+    --cdi-gold: #d4af37;
+    --cdi-gold-dark: #b8961e;
+    --cdi-white: #ffffff;
+    --cdi-light: #f4f6f9;
+    --cdi-border: #d0d7e3;
+    --cdi-text: #333333;
+    --cdi-text-muted: #6b7280;
+    --cdi-error: #dc2626;
+    --cdi-success: #16a34a;
+    --cdi-radius: 8px;
+    --cdi-shadow: 0 2px 12px rgba(75, 91, 113, 0.12);
+    --cdi-shadow-lg: 0 8px 32px rgba(75, 91, 113, 0.18);
+    --cdi-transition: all 0.2s ease;
+}
+
+/* ============================================
+   WRAPPER
+   ============================================ */
+.cdi-application-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+    color: var(--cdi-text);
+    line-height: 1.6;
+}
+
+/* ============================================
+   FORM HEADER
+   ============================================ */
+.cdi-form-header {
+    text-align: center;
+    padding: 40px 20px 32px;
+    border-bottom: 3px solid var(--cdi-gold);
+    margin-bottom: 32px;
+}
+
+.cdi-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.cdi-brand-logo {
+    background: var(--cdi-primary);
+    color: var(--cdi-gold);
+    font-size: 28px;
+    font-weight: 900;
+    padding: 8px 16px;
+    border-radius: 6px;
+    letter-spacing: 3px;
+    line-height: 1;
+}
+
+.cdi-brand-text {
+    text-align: left;
+}
+
+.cdi-brand-name {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cdi-primary);
+    line-height: 1.2;
+}
+
+.cdi-brand-est {
+    display: block;
+    font-size: 12px;
+    color: var(--cdi-text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.cdi-form-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cdi-primary);
+    margin: 0 0 8px;
+    letter-spacing: -0.3px;
+}
+
+.cdi-form-subtitle {
+    font-size: 14px;
+    color: var(--cdi-text-muted);
+    margin: 0;
+}
+
+.required-star {
+    color: var(--cdi-error);
+    font-weight: bold;
+}
+
+/* ============================================
+   LOCATION SELECTOR
+   ============================================ */
+.cdi-location-selector {
+    margin-bottom: 32px;
+}
+
+.cdi-location-prompt {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cdi-primary);
+    margin-bottom: 20px;
+}
+
+.cdi-location-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .cdi-location-cards { grid-template-columns: 1fr; }
+}
+
+.cdi-location-card {
+    border: 2px solid var(--cdi-border);
+    border-radius: var(--cdi-radius);
+    padding: 28px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--cdi-transition);
+    background: var(--cdi-white);
+    position: relative;
+    outline: none;
+}
+
+.cdi-location-card:hover {
+    border-color: var(--cdi-primary);
+    box-shadow: var(--cdi-shadow);
+    transform: translateY(-2px);
+}
+
+.cdi-location-card.selected {
+    border-color: var(--cdi-primary);
+    background: var(--cdi-light);
+    box-shadow: 0 0 0 3px rgba(75, 91, 113, 0.2);
+}
+
+.cdi-location-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: var(--cdi-gold);
+    color: #333;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 24px;
+}
+
+.cdi-location-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.cdi-location-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cdi-primary);
+    margin: 0 0 8px;
+}
+
+.cdi-location-card p {
+    font-size: 13px;
+    color: var(--cdi-text-muted);
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+
+.cdi-location-select-btn {
+    display: inline-block;
+    background: var(--cdi-primary);
+    color: white;
+    padding: 8px 22px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--cdi-transition);
+}
+
+.cdi-location-card:hover .cdi-location-select-btn,
+.cdi-location-card.selected .cdi-location-select-btn {
+    background: var(--cdi-gold);
+    color: #333;
+}
+
+/* ============================================
+   FORM SECTIONS
+   ============================================ */
+.cdi-application-form {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.cdi-form-section {
+    background: var(--cdi-white);
+    border: 1px solid var(--cdi-border);
+    border-radius: var(--cdi-radius);
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: var(--cdi-shadow);
+}
+
+.cdi-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--cdi-primary);
+    color: white;
+    padding: 14px 20px;
+}
+
+.cdi-section-header--nj {
+    background: linear-gradient(135deg, #2c4a6e, var(--cdi-primary));
+}
+
+.cdi-section-header--non-nj {
+    background: linear-gradient(135deg, #5c4a1e, #7c6532);
+}
+
+.cdi-section-number {
+    background: var(--cdi-gold);
+    color: #333;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.cdi-section-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+    letter-spacing: 0.2px;
+}
+
+.cdi-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+}
+
+.cdi-badge--nj {
+    background: rgba(212, 175, 55, 0.3);
+    color: var(--cdi-gold);
+}
+
+.cdi-badge--non-nj {
+    background: rgba(212, 175, 55, 0.3);
+    color: var(--cdi-gold);
+}
+
+.cdi-section-intro {
+    font-size: 13px;
+    color: var(--cdi-text-muted);
+    background: #f8f9ff;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--cdi-border);
+    margin: 0;
+    font-style: italic;
+}
+
+/* ============================================
+   FORM GRID
+   ============================================ */
+.cdi-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 20px;
+}
+
+@media (max-width: 640px) {
+    .cdi-form-grid { grid-template-columns: 1fr; }
+}
+
+.cdi-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cdi-field-full {
+    grid-column: 1 / -1;
+}
+
+/* ============================================
+   FORM INPUTS
+   ============================================ */
+.cdi-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cdi-primary);
+    margin-bottom: 2px;
+}
+
+.cdi-optional {
+    font-weight: 400;
+    color: var(--cdi-text-muted);
+    font-size: 11px;
+}
+
+.cdi-field input[type="text"],
+.cdi-field input[type="email"],
+.cdi-field input[type="tel"],
+.cdi-field input[type="url"],
+.cdi-field select,
+.cdi-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--cdi-border);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--cdi-text);
+    background: white;
+    transition: var(--cdi-transition);
+    font-family: inherit;
+    line-height: 1.5;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.cdi-field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234b5b71' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+}
+
+.cdi-field input:focus,
+.cdi-field select:focus,
+.cdi-field textarea:focus {
+    outline: none;
+    border-color: var(--cdi-primary);
+    box-shadow: 0 0 0 3px rgba(75, 91, 113, 0.15);
+}
+
+.cdi-field input.has-error,
+.cdi-field select.has-error,
+.cdi-field textarea.has-error {
+    border-color: var(--cdi-error);
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.1);
+}
+
+.cdi-field .cdi-field-error {
+    font-size: 12px;
+    color: var(--cdi-error);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cdi-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.cdi-field small {
+    font-size: 11px;
+    color: var(--cdi-text-muted);
+    margin-top: 2px;
+}
+
+.cdi-readonly {
+    background: var(--cdi-light) !important;
+    color: var(--cdi-text-muted) !important;
+    cursor: default;
+}
+
+/* ============================================
+   ST-3 SUBSECTIONS
+   ============================================ */
+.cdi-st3-seller,
+.cdi-st3-purchaser {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--cdi-border);
+}
+
+.cdi-st3-purchaser {
+    border-bottom: none;
+}
+
+.cdi-st3-seller h4,
+.cdi-st3-purchaser h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cdi-primary);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--cdi-border);
+}
+
+/* ============================================
+   CHECKBOXES
+   ============================================ */
+.cdi-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.cdi-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cdi-text);
+    cursor: pointer;
+    padding: 5px 10px;
+    border: 1px solid var(--cdi-border);
+    border-radius: 20px;
+    transition: var(--cdi-transition);
+    user-select: none;
+}
+
+.cdi-checkbox-label:hover {
+    border-color: var(--cdi-primary);
+    background: var(--cdi-light);
+}
+
+.cdi-checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--cdi-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.cdi-checkbox-full {
+    display: flex !important;
+    width: 100%;
+    border: none !important;
+    padding: 6px 0 !important;
+    border-radius: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.5;
+}
+
+.cdi-checkbox-full:hover {
+    background: none !important;
+    border: none !important;
+}
+
+.cdi-required-check a {
+    color: var(--cdi-primary);
+}
+
+/* ============================================
+   COMPLIANCE SECTION
+   ============================================ */
+.cdi-section-compliance {
+    border-color: var(--cdi-primary);
+    border-width: 2px;
+}
+
+.cdi-compliance-checks {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--cdi-border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ============================================
+   SIGNATURE CANVAS
+   ============================================ */
+.cdi-signature-section {
+    padding: 20px;
+}
+
+.cdi-signature-section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cdi-primary);
+    margin: 0 0 6px;
+}
+
+.cdi-signature-instructions {
+    font-size: 13px;
+    color: var(--cdi-text-muted);
+    margin: 0 0 12px;
+}
+
+.cdi-signature-container {
+    border: 2px solid var(--cdi-border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+}
+
+#cdi-signature-canvas {
+    display: block;
+    width: 100%;
+    height: 150px;
+    cursor: crosshair;
+    touch-action: none;
+    background: #fafafa;
+}
+
+.cdi-signature-container.has-signature {
+    border-color: var(--cdi-primary);
+}
+
+.cdi-signature-container.has-error {
+    border-color: var(--cdi-error);
+}
+
+.cdi-signature-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--cdi-light);
+    border-top: 1px solid var(--cdi-border);
+}
+
+.cdi-btn-clear {
+    background: none;
+    border: 1px solid var(--cdi-border);
+    color: var(--cdi-text-muted);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--cdi-transition);
+}
+
+.cdi-btn-clear:hover {
+    border-color: var(--cdi-error);
+    color: var(--cdi-error);
+}
+
+.cdi-signature-status {
+    font-size: 12px;
+    color: var(--cdi-text-muted);
+    font-style: italic;
+}
+
+.cdi-signature-status.signed {
+    color: var(--cdi-success);
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* ============================================
+   SUBMIT AREA
+   ============================================ */
+.cdi-form-errors {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 16px 20px;
+    color: var(--cdi-error);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cdi-submit-area {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid var(--cdi-border);
+    background: var(--cdi-light);
+}
+
+.cdi-submit-btn {
+    background: var(--cdi-primary);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--cdi-transition);
+    letter-spacing: 0.3px;
+    min-width: 200px;
+    position: relative;
+}
+
+.cdi-submit-btn:hover:not(:disabled) {
+    background: var(--cdi-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(75, 91, 113, 0.3);
+}
+
+.cdi-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cdi-submit-btn .btn-loading {
+    display: none;
+}
+
+.cdi-submit-btn.loading .btn-text {
+    display: none;
+}
+
+.cdi-submit-btn.loading .btn-loading {
+    display: inline;
+}
+
+.cdi-submit-note {
+    font-size: 12px;
+    color: var(--cdi-text-muted);
+    margin: 10px 0 0;
+}
+
+/* ============================================
+   SUCCESS PAGE
+   ============================================ */
+.cdi-success-page {
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: center;
+    padding: 40px 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--cdi-shadow-lg);
+    border-top: 4px solid var(--cdi-gold);
+}
+
+.cdi-success-icon {
+    margin-bottom: 20px;
+}
+
+.cdi-success-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cdi-primary);
+    margin: 0 0 10px;
+}
+
+.cdi-success-subtitle {
+    font-size: 16px;
+    color: var(--cdi-text-muted);
+    margin: 0 0 28px;
+}
+
+.cdi-success-app-number {
+    background: var(--cdi-light);
+    border: 2px solid var(--cdi-primary);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 0 0 28px;
+}
+
+.cdi-success-app-number .label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cdi-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.cdi-success-app-number .number {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cdi-primary);
+    letter-spacing: 2px;
+}
+
+.cdi-success-steps {
+    text-align: left;
+    background: var(--cdi-light);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.cdi-success-steps h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cdi-primary);
+    margin: 0 0 12px;
+}
+
+.cdi-success-steps ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cdi-success-steps li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    font-size: 14px;
+    color: var(--cdi-text);
+    border-bottom: 1px solid var(--cdi-border);
+}
+
+.cdi-success-steps li:last-child { border: none; }
+
+.cdi-success-steps li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--cdi-gold);
+    font-weight: bold;
+}
+
+.cdi-success-note {
+    font-size: 13px;
+    color: var(--cdi-text-muted);
+    font-style: italic;
+}
+
+/* ============================================
+   WHOLESALE PRICE SHORTCODE
+   ============================================ */
+.cdi-wholesale-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #1a2a1a, #2e4a1e);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.cdi-price-label {
+    color: #aed6a0;
+    font-size: 12px;
+}
+
+.cdi-price-amount,
+.cdi-price-sale {
+    font-weight: 700;
+    font-size: 16px;
+    color: #88e670;
+}
+
+.cdi-price-struck {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 13px;
+}
+
+.cdi-wholesale-locked {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--cdi-text-muted);
+    background: var(--cdi-light);
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--cdi-border);
+}
+
+.cdi-lock-icon { font-size: 14px; }
+
+.cdi-login-link,
+.cdi-apply-link {
+    color: var(--cdi-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cdi-login-link:hover,
+.cdi-apply-link:hover {
+    color: var(--cdi-gold);
+    text-decoration: underline;
+}
+
+/* ============================================
+   MEMBERS ONLY SHORTCODE
+   ============================================ */
+.cdi-members-only-locked {
+    text-align: center;
+    padding: 40px 30px;
+    background: var(--cdi-light);
+    border: 2px dashed var(--cdi-border);
+    border-radius: var(--cdi-radius);
+    margin: 20px 0;
+}
+
+.cdi-locked-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.cdi-members-only-locked h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cdi-primary);
+    margin: 0 0 8px;
+}
+
+.cdi-members-only-locked p {
+    color: var(--cdi-text-muted);
+    margin: 0 0 20px;
+}
+
+.cdi-locked-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cdi-btn-login,
+.cdi-btn-apply {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: var(--cdi-transition);
+}
+
+.cdi-btn-login {
+    background: var(--cdi-primary);
+    color: white;
+}
+
+.cdi-btn-apply {
+    background: var(--cdi-gold);
+    color: #333;
+}
+
+.cdi-btn-login:hover { background: var(--cdi-primary-dark); color: white; }
+.cdi-btn-apply:hover { background: var(--cdi-gold-dark); color: #333; }
+
+/* ============================================
+   LOADING SPINNER
+   ============================================ */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.cdi-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .cdi-form-title { font-size: 20px; }
+    .cdi-brand-logo { font-size: 22px; }
+    .cdi-brand-name { font-size: 14px; }
+
+    .cdi-form-grid { gap: 12px; padding: 16px; }
+    .cdi-section-header { padding: 12px 16px; }
+    .cdi-section-header h2 { font-size: 14px; }
+
+    .cdi-submit-btn { width: 100%; padding: 14px; }
+
+    .cdi-success-page { padding: 28px 20px; }
+    .cdi-success-title { font-size: 22px; }
+    .cdi-success-app-number .number { font-size: 22px; }
+}
+
+@media (max-width: 480px) {
+    .cdi-application-wrapper { padding: 0 12px 32px; }
+    .cdi-form-header { padding: 24px 12px 20px; }
+    .cdi-brand { flex-direction: column; }
+    .cdi-brand-text { text-align: center; }
+}
